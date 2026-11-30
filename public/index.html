@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover campus events and reserve your seats with CampusPass." />
+  <title>CampusPass — Event Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>campus<span class="brand-light">pass</span></span></a>
+    <nav><a class="nav-link active" href="#discover">Discover</a><a class="nav-link" href="#how">How it works</a></nav>
+    <button class="history-btn" id="openHistory"><span>▤</span> My bookings</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS. YOUR MOMENTS.</div>
+        <h1>Make plans.<br><span>Make memories.</span></h1>
+        <p class="hero-copy">The best campus experiences are just a seat away. Find your next event and save your spot.</p>
+        <a class="primary-btn hero-cta" href="#discover">Explore events <span>↗</span></a>
+        <div class="hero-proof"><div class="avatar-stack"><i>🎓</i><i>🎨</i><i>🎵</i><i>⚡</i></div><span><b>Good things happen</b><br>when we get together.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a campus event">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="ticket-card"><div class="ticket-top"><span>ADMIT ONE</span><span>✦ ✦ ✦</span></div><div class="ticket-emoji">🎟️</div><div class="ticket-title">YOUR NEXT<br>GREAT MEMORY</div><div class="ticket-bottom"><span>GOOD TIMES AHEAD</span><span>CP—2026</span></div></div>
+        <span class="float-tag tag-one">✦ Discover</span><span class="float-tag tag-two">🎉 Book it!</span><span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
+      </div>
+      <div class="hero-bottom"><span>SCROLL TO FIND YOUR NEXT THING</span><span>↓</span></div>
+    </section>
+
+    <section class="stats-row">
+      <div><strong id="eventCount">06</strong><span>UPCOMING EVENTS</span></div>
+      <div><strong>01</strong><span>PLACE TO BE</span></div>
+      <div><strong>∞</strong><span>MEMORIES TO MAKE</span></div>
+    </section>
+
+    <section class="discover section-wrap" id="discover">
+      <div class="section-heading"><div><div class="eyebrow dark-eyebrow">FIND YOUR MOMENT</div><h2>What's happening<span>?</span></h2><p>From big ideas to big nights — there's something for everyone.</p></div><div class="result-label" id="resultLabel">Showing all events</div></div>
+      <div class="toolbar">
+        <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search events, venues..." aria-label="Search events"></div>
+        <div class="filters" id="filters"><button class="filter active" data-category="All">All events</button><button class="filter" data-category="Technology">Technology</button><button class="filter" data-category="Music">Music</button><button class="filter" data-category="Workshop">Workshop</button><button class="filter" data-category="Sports">Sports</button><button class="filter" data-category="Career">Career</button></div>
+      </div>
+      <div class="event-grid" id="eventGrid"><div class="loading">Loading campus events...</div></div>
+    </section>
+
+    <section class="how-section" id="how"><div class="section-wrap how-inner"><div><div class="eyebrow">EASY AS ONE, TWO, THREE</div><h2>Your seat is<br><span>three steps away.</span></h2></div><div class="steps"><article><b>01</b><div><h3>Find your event</h3><p>Explore the campus calendar and pick something you love.</p></div></article><article><b>02</b><div><h3>Reserve your seats</h3><p>Enter your details and choose how many seats you need.</p></div></article><article><b>03</b><div><h3>Show up & enjoy</h3><p>Keep your booking ID handy and enjoy the experience.</p></div></article></div></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span>campus<span class="brand-light">pass</span></span></a><span>Made for campus moments. © 2026 CampusPass</span><span>DISCOVER · BOOK · ENJOY</span></footer>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-btn" data-close="bookingModal" aria-label="Close">×</button><div class="modal-kicker">SAVE YOUR SPOT</div><h2 id="modalTitle">Book your seats</h2><p class="modal-sub" id="modalEventName"></p><form id="bookingForm"><input type="hidden" id="eventId"><label for="studentName">Your name</label><input id="studentName" name="name" placeholder="Enter your full name" required maxlength="80"><label for="studentEmail">Email address</label><input id="studentEmail" name="email" type="email" placeholder="you@example.com" required maxlength="120"><label for="seatCount">Number of seats</label><select id="seatCount" name="seats"><option value="1">1 seat</option><option value="2">2 seats</option><option value="3">3 seats</option><option value="4">4 seats</option><option value="5">5 seats</option><option value="6">6 seats</option><option value="7">7 seats</option><option value="8">8 seats</option><option value="9">9 seats</option><option value="10">10 seats</option></select><div class="price-line"><span>Total amount</span><strong id="totalPrice">₹0</strong></div><p class="form-error" id="bookingError"></p><button class="primary-btn submit-btn" type="submit" id="submitBooking">Confirm booking <span>→</span></button></form></section></div>
+
+  <div class="modal-backdrop" id="historyModal" aria-hidden="true"><section class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle"><button class="close-btn" data-close="historyModal" aria-label="Close">×</button><div class="modal-kicker">YOUR CAMPUS PLANS</div><h2 id="historyTitle">Booking history</h2><p class="modal-sub">Enter the email address you used while booking.</p><form id="historyForm" class="history-search"><input id="historyEmail" type="email" placeholder="you@example.com" required><button class="primary-btn" type="submit">Find bookings</button></form><div id="historyResults"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

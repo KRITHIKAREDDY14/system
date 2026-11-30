@@ -1,0 +1,8 @@
+{
+  "name": "college-event-booking-system",
+  "version": "1.0.0",
+  "description": "A full-stack college event booking system built with HTML, CSS, JavaScript and Node.js.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
